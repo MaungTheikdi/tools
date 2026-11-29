@@ -35,3 +35,26 @@ Run without a URL to enter it at a prompt. The default output is `assets/qrcode.
 ## VS Code
 
 Open this folder in VS Code and install the recommended Python and Python Debugger extensions. Use **Python: Select Interpreter** to select `.venv` if a different interpreter is already selected. Choose **Run HelloWorld** in Run and Debug, then press **F5** to debug or **Ctrl+F5** to run.
+
+## Compress an image
+
+Install the image dependency:
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install -r requirements-image.txt
+```
+
+```powershell
+.\.venv\Scripts\python.exe .\src\CompressImage.py .\assets\photo.jpg -q 80
+.\.venv\Scripts\python.exe .\src\CompressImage.py .\assets\photo.png -o .\assets\photo.webp -q 75
+```
+
+The default output is a copy named with `_compressed` before its extension. JPEG, PNG and WebP output are supported; an existing output file is overwritten, but the input cannot be overwritten. Quality (1–95, default 80) applies to JPEG and WebP; PNG uses lossless optimization. Compression may not reduce every image's size. JPEG does not preserve transparency.
+
+To compress all JPEG, PNG and WebP images directly inside `assets/before_compress`, run:
+
+```powershell
+.\.venv\Scripts\python.exe .\src\CompressImage.py -q 80
+```
+
+Files are saved with the same names in `assets/after_compress`; existing output files are overwritten. Subfolders are not processed. You can also specify an input directory and output directory with `-o`.
