@@ -1,0 +1,13 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Run HelloWorld",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}/src/HelloWorld.py",
+            "cwd": "${workspaceFolder}",
+            "console": "integratedTerminal"
+        }
+    ]
+}
