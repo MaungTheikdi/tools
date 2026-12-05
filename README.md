@@ -58,3 +58,14 @@ To compress all JPEG, PNG and WebP images directly inside `assets/before_compres
 ```
 
 Files are saved with the same names in `assets/after_compress`; existing output files are overwritten. Subfolders are not processed. You can also specify an input directory and output directory with `-o`.
+
+## Replace spaces in filenames
+
+Rename files directly inside `assets/before_compress` by replacing each space with an underscore:
+
+```powershell
+.\.venv\Scripts\python.exe .\src\RenameFiles.py
+```
+
+Pass another directory as an argument to use it instead. Subfolders are not processed. Files whose new names already exist are skipped and reported; existing files are not overwritten. No third-party packages are required.
+
