@@ -15,8 +15,11 @@ dist/
 *.egg-info/
 .eggs/
 
-# VS Code settings
-.vscode/
+# VS Code settings (keep shared run configuration)
+.vscode/*
+!.vscode/settings.json
+!.vscode/launch.json
+!.vscode/extensions.json
 
 # OS files
 .DS_Store
@@ -35,3 +38,8 @@ Thumbs.db
 
 # Jupyter Notebook checkpoints
 .ipynb_checkpoints/
+assets/after_compress/
+assets/before_compress/
+assets/*.jpg
+assets/before_remove_background
+assets/after_remove_background

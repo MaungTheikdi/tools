@@ -69,3 +69,20 @@ Rename files directly inside `assets/before_compress` by replacing each space wi
 
 Pass another directory as an argument to use it instead. Subfolders are not processed. Files whose new names already exist are skipped and reported; existing files are not overwritten. No third-party packages are required.
 
+## Remove an image background
+
+Install the background removal dependencies:
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install -r requirements-background.txt
+```
+
+Remove the background from one image, or process all supported images in a folder:
+
+```powershell
+.\.venv\Scripts\python.exe .\src\RemoveBackground.py .\assets\photo.jpg
+.\.venv\Scripts\python.exe .\src\RemoveBackground.py .\assets\photos -o .\assets\transparent
+.\.venv\Scripts\python.exe .\src\RemoveBackground.py
+```
+
+The first run downloads the background-removal model and requires an internet connection. Individual images default to a `_no_background.png` file beside the original. With no input, images directly inside `assets/before_remove_background` are saved to `assets/after_remove_background`. JPEG, PNG and WebP inputs are supported; output is transparent PNG. Existing output files are skipped as errors, including when two inputs have the same stem. Subfolders are not processed.
